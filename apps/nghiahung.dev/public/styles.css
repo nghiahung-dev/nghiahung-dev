@@ -1,41 +1,326 @@
+/* Hallmark · shape: Letter, a single book page with hanging margin heads · genre: editorial · theme: custom (by request: the owner's brief) · redesign: full · copy: verbatim · job: hire · idea: "a personal page set like a well-made book page, the section heads hung in the margin" · vibe: "calm, confident, editorial, a page you read"
+ * paper: oklch(98% 0.004 350) · accent: oklch(49% 0.17 355) · display: system-ui · body: system-ui · hero: the name and one line, set on the text column · nav: none · footer: a colophon line under a hairline · imagery: none · signature: the margin head, a right-aligned h2 in the left margin under a short accent rule that draws in once
+ * axes: light/grotesk-sans/chromatic-magenta · posture: restrained, one accent on links and the rule · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, a system sans on pale paper could be anyone's page; the hanging margin heads and the cards built from the owner's own three projects carry it */
+/* Hallmark · waive 1 · system-ui is the only family · the owner asked for one system-ui family, so the page loads no font file and the Vietnamese in MH EDU VĂN uses the platform face */
+/* Hallmark · waive 59 · gaps of 96px and 128px between sections · a Letter page of three short sections; wider gaps would push Talk to me below a second screen */
+/* Hallmark · dismissed 41 · the accent fills only the 2px margin-head rule, which carries no text, so no accent ink is needed */
+/* Hallmark · answered F1 · copy: verbatim, the owner asked for every character of the page text kept, straight apostrophe in I'm included */
+
+/* Tokens */
 :root {
-  --bg: hsl(40 30% 97%);
-  --text: hsl(230 20% 20%);
-  --muted: hsl(230 10% 45%);
-  --accent: hsl(333 80% 50%);
-  --card: hsl(0 0% 100%);
+  color-scheme: light dark;
+
+  --color-paper: oklch(98% 0.004 350);
+  --color-surface: oklch(99.5% 0.003 350);
+  --color-ink: oklch(24% 0.015 350);
+  --color-muted: oklch(48% 0.015 350);
+  --color-accent: oklch(49% 0.17 355);
+  --color-rule: oklch(86% 0.01 350);
+  --color-focus: var(--color-accent);
+  --color-shadow: oklch(24% 0.02 350 / 0.08);
+  --color-selection: oklch(49% 0.17 355 / 0.18);
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: var(--font-body);
+
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-lede: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  --text-title: 1.1875rem;
+  --text-h2: 1.375rem;
+  --text-h1: clamp(2.25rem, 1.7rem + 2.6vw, 3.25rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+
+  --measure: 65ch;
+  --margin-col: 10rem;
+  --gutter: var(--space-3);
+  --container: calc(var(--margin-col) + var(--space-5) + var(--measure));
+  --radius: 8px;
+  --tap: 44px;
+  --rule-w: 24px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --stagger: 60ms;
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: hsl(230 25% 11%);
-    --text: hsl(230 20% 92%);
-    --muted: hsl(230 12% 65%);
-    --accent: hsl(50 100% 60%);
-    --card: hsl(230 22% 16%);
+    --color-paper: oklch(18% 0.01 350);
+    --color-surface: oklch(22% 0.012 350);
+    --color-ink: oklch(93% 0.008 350);
+    --color-muted: oklch(72% 0.012 350);
+    --color-accent: oklch(78% 0.12 355);
+    --color-rule: oklch(36% 0.012 350);
+    --color-shadow: oklch(8% 0.01 350 / 0.5);
+    --color-selection: oklch(78% 0.12 355 / 0.25);
   }
 }
 
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  max-width: 65ch;
-  margin: 0 auto;
-  padding: 4rem 1rem;
+  margin: 0;
+  padding: var(--space-6) var(--gutter) 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1 { font-size: 2.5rem; line-height: 1.2; letter-spacing: -0.02em; }
-h2 { margin-top: 3rem; color: var(--accent); }
+::selection { background: var(--color-selection); color: var(--color-ink); }
 
-ul { padding-left: 1.25rem; }
-li { margin-bottom: 0.5rem; }
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
 
+p, ul { margin: 0; }
+p { max-width: var(--measure); text-wrap: pretty; }
+
+/* The page: one capped column, centred; gutters grow on wide screens */
+body > header,
+main > section,
+body > footer {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+/* Header */
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin-top: var(--space-4);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+/* Sections */
+main > section { margin-top: var(--space-7); }
+main > section + section { margin-top: var(--space-6); }
+
+/* Signature: the margin head */
+h2 {
+  position: relative;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h2::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(-1 * var(--space-3));
+  width: var(--rule-w);
+  height: 2px;
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+
+/* Lists */
+section > ul { padding-inline-start: var(--space-4); max-width: var(--measure); }
+section > ul > li + li { margin-top: var(--space-2); }
+section > ul > li::marker { color: var(--color-muted); }
+
+/* Links */
 a {
-  color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  transition: text-underline-offset 150ms;
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
-a:hover { text-underline-offset: 6px; }
+
+a:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+
+a:active { color: var(--color-ink); }
+
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Projects: simple cards, the whole card is the link */
+.projects ul {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.projects li {
+  position: relative;
+  padding: var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.projects li + li { margin-top: 0; }
+
+.projects li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 var(--space-2) var(--space-4) var(--color-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.projects a {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.projects a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.projects a:focus-visible { outline: none; }
+.projects a:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.projects li:active { transform: translateY(0); }
+
+@media (hover: hover) {
+  .projects li:hover { transform: translateY(calc(-1 * var(--space-1) / 2)); }
+  .projects li:hover::before { opacity: 1; }
+  .projects li:hover a { text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+}
+
+/* Contact and colophon: every link is a 44px target */
+.contact a,
+footer a {
+  display: inline-block;
+  min-width: var(--tap);
+  line-height: var(--tap);
+  text-align: center;
+}
+
+footer {
+  margin-top: var(--space-7);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+/* Wider screens: heads hang in the left margin, flush right against the text */
+@media (min-width: 60rem) {
+  :root { --gutter: var(--space-5); }
+
+  body { padding-top: var(--space-7); }
+
+  body > header,
+  main > section,
+  body > footer {
+    display: grid;
+    grid-template-columns: var(--margin-col) minmax(0, var(--measure));
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+
+  body > header > *,
+  main > section > *:not(h2),
+  body > footer > * { grid-column: 2; }
+
+  main > section { margin-top: var(--space-8); }
+  main > section + section { margin-top: var(--space-7); }
+
+  footer { border-top: 0; padding-top: 0; }
+  footer p { padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
+
+  h2 {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    margin-bottom: 0;
+    padding-top: 1px;
+    text-align: end;
+  }
+
+  h2::before {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    transform-origin: right center;
+  }
+}
+
+/* Motion: one page-load rise, staggered; the accent rule draws in after its section */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(var(--space-2)); }
+  }
+
+  @keyframes draw {
+    from { transform: scaleX(0); }
+  }
+
+  body > header,
+  main > section,
+  body > footer {
+    animation: rise var(--dur-slow) var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  main > section:nth-child(1) { --delay: calc(var(--stagger) * 1); }
+  main > section:nth-child(2) { --delay: calc(var(--stagger) * 2); }
+  main > section:nth-child(3) { --delay: calc(var(--stagger) * 3); }
+  body > footer { --delay: calc(var(--stagger) * 4); }
+
+  h2::before {
+    animation: draw var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--dur-base));
+  }
+}
+
+/* Reduced motion: no movement, state changes are instant */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .projects li:hover { transform: none; }
+}

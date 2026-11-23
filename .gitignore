@@ -4,3 +4,6 @@
 # cloudflare
 .wrangler
 .vscode
+.claude/
+.agents/
+.hallmark/
