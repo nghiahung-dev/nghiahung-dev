@@ -1,0 +1,19 @@
+{
+  // The Worker's name. It must match the Worker name in the Cloudflare dashboard,
+  // or Workers Builds will refuse to deploy.
+  "name": "nghiahung-dev",
+  "compatibility_date": "2026-11-01",
+
+  // No "main" script: this Worker only serves static files.
+  "assets": {
+    // Every file in this folder is uploaded and public.
+    "directory": "./public",
+    // Unknown paths (e.g. /abc) serve index.html instead of a 404.
+    "not_found_handling": "single-page-application"
+  },
+
+  // Attach the Worker to nghiahung.dev; Cloudflare creates the DNS record.
+  "routes": [
+    { "pattern": "nghiahung.dev", "custom_domain": true }
+  ]
+}
