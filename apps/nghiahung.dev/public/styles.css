@@ -48,10 +48,11 @@
   --tap: 44px;
   --stem-w: 3px;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-release: 100ms;
   --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 600ms;
+  --dur-press: 160ms;
+  --dur-slow: 400ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -108,7 +109,7 @@ a {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in oklch, var(--color-accent) 45%, transparent);
   text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  transition: text-decoration-color var(--dur-fast) ease, text-decoration-thickness var(--dur-fast) ease;
 }
 
 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
@@ -164,7 +165,7 @@ a:focus-visible {
   font-size: var(--text-small);
   font-weight: 550;
   text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
 .bar-cta:hover { border-color: var(--color-brand); background: var(--color-accent-soft); }
@@ -252,7 +253,8 @@ h2::after {
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-muted);
-  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  /* Release snaps back fast; the press itself (below) is a touch slower. */
+  transition: border-color var(--dur-fast) ease, transform var(--dur-release) var(--ease-out);
 }
 
 .projects li::before {
@@ -263,7 +265,7 @@ h2::after {
   color: var(--color-muted);
   font-size: 1.0625rem;
   line-height: 1.35;
-  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .projects a {
@@ -289,9 +291,12 @@ h2::after {
   outline-offset: 3px;
 }
 
-.projects li:active { transform: scale(0.995); }
+.projects li:active {
+  transform: scale(0.98);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .projects li:hover { border-color: var(--color-brand); }
   .projects li:hover::before { color: var(--color-brand); transform: translate(2px, -2px); }
 }
@@ -369,7 +374,7 @@ footer p { font-size: var(--text-small); }
 
   .bar .mark-stem {
     stroke-dasharray: 1;
-    animation: draw var(--dur-slow) var(--ease-out) 150ms both;
+    animation: draw var(--dur-slow) var(--ease-out) both;
   }
 
   .hero { animation: rise var(--dur-slow) var(--ease-out) both; }
