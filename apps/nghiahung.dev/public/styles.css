@@ -52,7 +52,6 @@
   --dur-fast: 150ms;
   --dur-base: 240ms;
   --dur-slow: 600ms;
-  --stagger: 70ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -211,7 +210,6 @@ h2::after {
   width: var(--stem-w);
   height: 1.05em;
   background: var(--color-brand);
-  transform-origin: top center;
 }
 
 /* What I do: orange dashes for markers */
@@ -364,10 +362,9 @@ footer p { font-size: var(--text-small); }
   }
 }
 
-/* Motion: the logo stem draws once, sections rise in, each stem grows after */
+/* Motion: the logo stem draws once and the hero rises in; the rest of the page is static */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(var(--space-2)); } }
-  @keyframes grow { from { transform: scaleY(0); } }
   @keyframes draw { from { stroke-dashoffset: 1; } }
 
   .bar .mark-stem {
@@ -375,22 +372,7 @@ footer p { font-size: var(--text-small); }
     animation: draw var(--dur-slow) var(--ease-out) 150ms both;
   }
 
-  .hero,
-  main > section,
-  body > footer {
-    animation: rise var(--dur-slow) var(--ease-out) both;
-    animation-delay: var(--delay, 0ms);
-  }
-
-  main > section:nth-child(1) { --delay: calc(var(--stagger) * 1); }
-  main > section:nth-child(2) { --delay: calc(var(--stagger) * 2); }
-  main > section:nth-child(3) { --delay: calc(var(--stagger) * 3); }
-  body > footer { --delay: calc(var(--stagger) * 4); }
-
-  h2::after {
-    animation: grow var(--dur-slow) var(--ease-out) both;
-    animation-delay: calc(var(--delay, 0ms) + 200ms);
-  }
+  .hero { animation: rise var(--dur-slow) var(--ease-out) both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
