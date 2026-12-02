@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink { stroke: #2b2520; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #f4efe9; } }
+  </style>
+  <path class="ink" fill="none" stroke-width="6.5" d="M12 56V34a10 10 0 0 1 20 0M32 34a10 10 0 0 1 20 0V56"/>
+  <path fill="none" stroke="#ef6c1a" stroke-width="6.5" d="M32 6V56"/>
+</svg>

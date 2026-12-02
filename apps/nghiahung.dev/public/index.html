@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hung · nghiahung.dev</title>
     <meta name="description" content="Hung, Frontend Engineer. I also turn Claude/AI prototypes into real websites.">
+    <meta name="theme-color" content="#faf7f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1814" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <header>
+    <nav class="bar" aria-label="Site">
+        <a class="brand" href="/" aria-label="nghiahung.dev, home">
+            <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path class="mark-ink" d="M12 54V34a10 10 0 0 1 20 0M32 34a10 10 0 0 1 20 0V54"/>
+                <path class="mark-stem" d="M32 8V54" pathLength="1"/>
+            </svg>
+            <span class="wordmark">nghiahung<span class="dot">.</span>dev</span>
+        </a>
+        <a class="bar-cta" href="#talk-to-me">Talk to me</a>
+    </nav>
+
+    <header class="hero">
         <h1>Hi, I'm Hung 👋</h1>
         <p>Frontend Engineer at Employment Hero. I like DX, React, devtools, testing, and running.</p>
     </header>
@@ -16,7 +30,7 @@
     <main>
         <section aria-labelledby="what-i-do">
             <h2 id="what-i-do">What I do</h2>
-            <ul>
+            <ul class="doing">
                 <li>Frontend engineering: React, testing, developer experience.</li>
                 <li>I turn your Claude/AI prototype into a real website: your own domain, saved user data, and handed over so you can run it.</li>
             </ul>

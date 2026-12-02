@@ -1,35 +1,35 @@
-/* Hallmark · shape: Letter, a single book page with hanging margin heads · genre: editorial · theme: custom (by request: the owner's brief) · redesign: full · copy: verbatim · job: hire · idea: "a personal page set like a well-made book page, the section heads hung in the margin" · vibe: "calm, confident, editorial, a page you read"
- * paper: oklch(98% 0.004 350) · accent: oklch(49% 0.17 355) · display: system-ui · body: system-ui · hero: the name and one line, set on the text column · nav: none · footer: a colophon line under a hairline · imagery: none · signature: the margin head, a right-aligned h2 in the left margin under a short accent rule that draws in once
- * axes: light/grotesk-sans/chromatic-magenta · posture: restrained, one accent on links and the rule · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, a system sans on pale paper could be anyone's page; the hanging margin heads and the cards built from the owner's own three projects carry it */
-/* Hallmark · waive 1 · system-ui is the only family · the owner asked for one system-ui family, so the page loads no font file and the Vietnamese in MH EDU VĂN uses the platform face */
-/* Hallmark · waive 59 · gaps of 96px and 128px between sections · a Letter page of three short sections; wider gaps would push Talk to me below a second screen */
-/* Hallmark · dismissed 41 · the accent fills only the 2px margin-head rule, which carries no text, so no accent ink is needed */
-/* Hallmark · answered F1 · copy: verbatim, the owner asked for every character of the page text kept, straight apostrophe in I'm included */
+/* nghiahung.dev
+ * Idea: "the shared stem". The logo is n + h joined by one orange stem.
+ * The page repeats it: every section head hangs in the left margin, and a
+ * short orange stem joins it to the text, the way the logo's stem joins n and h.
+ * Palette: warm paper, warm ink, one orange. One system-ui family, no font files.
+ */
 
 /* Tokens */
 :root {
   color-scheme: light dark;
 
-  --color-paper: oklch(98% 0.004 350);
-  --color-surface: oklch(99.5% 0.003 350);
-  --color-ink: oklch(24% 0.015 350);
-  --color-muted: oklch(48% 0.015 350);
-  --color-accent: oklch(49% 0.17 355);
-  --color-rule: oklch(86% 0.01 350);
-  --color-focus: var(--color-accent);
-  --color-shadow: oklch(24% 0.02 350 / 0.08);
-  --color-selection: oklch(49% 0.17 355 / 0.18);
+  --color-paper: oklch(98.4% 0.006 70);
+  --color-surface: oklch(99.6% 0.003 70);
+  --color-ink: oklch(23% 0.012 60);
+  --color-muted: oklch(47% 0.014 60);
+  --color-rule: oklch(89% 0.012 65);
+  /* Brand orange fills the mark and the stems; the darker one is for text,
+     so links keep at least 4.5:1 contrast on paper. */
+  --color-brand: oklch(68% 0.19 45);
+  --color-accent: oklch(53% 0.165 42);
+  --color-accent-soft: oklch(68% 0.19 45 / 0.12);
+  --color-focus: var(--color-brand);
+  --color-selection: oklch(68% 0.19 45 / 0.22);
 
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-display: var(--font-body);
 
-  --text-small: 1rem;
+  --text-small: 0.9375rem;
   --text-body: 1.125rem;
-  --text-lede: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  --text-lede: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem);
   --text-title: 1.1875rem;
-  --text-h2: 1.375rem;
-  --text-h1: clamp(2.25rem, 1.7rem + 2.6vw, 3.25rem);
+  --text-h2: 1.25rem;
+  --text-h1: clamp(2.75rem, 1.6rem + 5vw, 5rem);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -40,42 +40,43 @@
   --space-7: 96px;
   --space-8: 128px;
 
-  --measure: 65ch;
+  --measure: 62ch;
   --margin-col: 10rem;
-  --gutter: var(--space-3);
+  --gutter: var(--space-4);
   --container: calc(var(--margin-col) + var(--space-5) + var(--measure));
-  --radius: 8px;
+  --radius: 12px;
   --tap: 44px;
-  --rule-w: 24px;
+  --stem-w: 3px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
   --dur-base: 240ms;
-  --dur-slow: 400ms;
-  --stagger: 60ms;
+  --dur-slow: 600ms;
+  --stagger: 70ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-paper: oklch(18% 0.01 350);
-    --color-surface: oklch(22% 0.012 350);
-    --color-ink: oklch(93% 0.008 350);
-    --color-muted: oklch(72% 0.012 350);
-    --color-accent: oklch(78% 0.12 355);
-    --color-rule: oklch(36% 0.012 350);
-    --color-shadow: oklch(8% 0.01 350 / 0.5);
-    --color-selection: oklch(78% 0.12 355 / 0.25);
+    --color-paper: oklch(19% 0.01 60);
+    --color-surface: oklch(23% 0.012 60);
+    --color-ink: oklch(94% 0.008 70);
+    --color-muted: oklch(73% 0.012 65);
+    --color-rule: oklch(34% 0.012 60);
+    --color-brand: oklch(72% 0.18 48);
+    --color-accent: oklch(78% 0.14 55);
+    --color-accent-soft: oklch(72% 0.18 48 / 0.14);
+    --color-selection: oklch(72% 0.18 48 / 0.3);
   }
 }
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-muted) var(--color-paper); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  padding: var(--space-6) var(--gutter) 0;
+  padding: 0 var(--gutter);
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -87,19 +88,13 @@ body {
 
 ::selection { background: var(--color-selection); color: var(--color-ink); }
 
-h1, h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
-
+h1, h2 { margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 p, ul { margin: 0; }
 p { max-width: var(--measure); text-wrap: pretty; }
 
-/* The page: one capped column, centred; gutters grow on wide screens */
-body > header,
+/* One capped column, centred */
+.bar,
+.hero,
 main > section,
 body > footer {
   width: 100%;
@@ -107,72 +102,141 @@ body > footer {
   margin-inline: auto;
 }
 
-/* Header */
-h1 {
-  font-size: var(--text-h1);
+/* Links */
+a {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, var(--color-accent) 45%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+a:active { color: var(--color-ink); }
+
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Top bar: the logo and one way to reach Hung */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.mark { width: 32px; height: 32px; flex: none; overflow: visible; }
+.mark path { fill: none; stroke-width: 5.5; }
+.mark-ink { stroke: currentColor; }
+.mark-stem { stroke: var(--color-brand); }
+
+.wordmark {
+  font-size: 1.0625rem;
   font-weight: 650;
-  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-header p {
+.wordmark .dot { color: var(--color-brand); }
+
+.bar-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 550;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.bar-cta:hover { border-color: var(--color-brand); background: var(--color-accent-soft); }
+
+/* Hero */
+.hero { padding-block: var(--space-7) 0; }
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero p {
   margin-top: var(--space-4);
+  max-width: 36ch;
+  color: var(--color-muted);
   font-size: var(--text-lede);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* Sections */
 main > section { margin-top: var(--space-7); }
 main > section + section { margin-top: var(--space-6); }
 
-/* Signature: the margin head */
+/* Signature: the stem. A short orange bar that joins each head to its text. */
 h2 {
   position: relative;
   margin-bottom: var(--space-3);
+  padding-inline-start: calc(var(--stem-w) + 12px);
   font-size: var(--text-h2);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
-h2::before {
+h2::after {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: calc(-1 * var(--space-3));
-  width: var(--rule-w);
+  top: 0.15em;
+  width: var(--stem-w);
+  height: 1.05em;
+  background: var(--color-brand);
+  transform-origin: top center;
+}
+
+/* What I do: orange dashes for markers */
+.doing {
+  padding: 0;
+  list-style: none;
+  max-width: var(--measure);
+}
+
+.doing li {
+  position: relative;
+  padding-inline-start: var(--space-4);
+}
+
+.doing li + li { margin-top: var(--space-2); }
+
+.doing li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.8em;
+  width: 10px;
   height: 2px;
-  background: var(--color-accent);
-  transform-origin: left center;
+  background: var(--color-brand);
 }
 
-/* Lists */
-section > ul { padding-inline-start: var(--space-4); max-width: var(--measure); }
-section > ul > li + li { margin-top: var(--space-2); }
-section > ul > li::marker { color: var(--color-muted); }
-
-/* Links */
-a {
-  color: var(--color-accent);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.28em;
-}
-
-a:active { color: var(--color-ink); }
-
-a:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Projects: simple cards, the whole card is the link */
+/* Projects: cards, the whole card is the link */
 .projects ul {
   display: grid;
   gap: var(--space-3);
@@ -183,31 +247,33 @@ a:focus-visible {
 .projects li {
   position: relative;
   padding: var(--space-4);
+  padding-inline-end: calc(var(--space-4) + 28px);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius);
   background: var(--color-surface);
-  transition: transform var(--dur-base) var(--ease-out);
+  color: var(--color-muted);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
-.projects li + li { margin-top: 0; }
-
 .projects li::before {
-  content: "";
+  content: "↗";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 var(--space-2) var(--space-4) var(--color-shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-out);
+  top: var(--space-4);
+  inset-inline-end: var(--space-4);
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .projects a {
   display: block;
   margin-bottom: var(--space-1);
+  color: var(--color-ink);
   font-size: var(--text-title);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.35;
+  text-decoration: none;
 }
 
 .projects a::after {
@@ -223,15 +289,14 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-.projects li:active { transform: translateY(0); }
+.projects li:active { transform: scale(0.995); }
 
 @media (hover: hover) {
-  .projects li:hover { transform: translateY(calc(-1 * var(--space-1) / 2)); }
-  .projects li:hover::before { opacity: 1; }
-  .projects li:hover a { text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+  .projects li:hover { border-color: var(--color-brand); }
+  .projects li:hover::before { color: var(--color-brand); transform: translate(2px, -2px); }
 }
 
-/* Contact and colophon: every link is a 44px target */
+/* Contact: every link is a 44px target */
 .contact a,
 footer a {
   display: inline-block;
@@ -240,6 +305,9 @@ footer a {
   text-align: center;
 }
 
+.contact a { font-weight: 550; }
+
+/* Footer: a colophon line under a hairline */
 footer {
   margin-top: var(--space-7);
   padding-block: var(--space-5) var(--space-6);
@@ -248,13 +316,14 @@ footer {
   font-size: var(--text-small);
 }
 
-/* Wider screens: heads hang in the left margin, flush right against the text */
+/* Wider screens: heads hang in the left margin; the stem sits in the gutter,
+   joining head (left) to text (right), like the stem in the logo. */
 @media (min-width: 60rem) {
   :root { --gutter: var(--space-5); }
 
-  body { padding-top: var(--space-7); }
+  .hero { padding-top: var(--space-8); }
 
-  body > header,
+  .hero,
   main > section,
   body > footer {
     display: grid;
@@ -263,7 +332,7 @@ footer {
     align-items: start;
   }
 
-  body > header > *,
+  .hero > *,
   main > section > *:not(h2),
   body > footer > * { grid-column: 2; }
 
@@ -277,28 +346,28 @@ footer {
     grid-column: 1;
     grid-row: 1 / span 9;
     margin-bottom: 0;
-    padding-top: 1px;
+    padding-inline-start: 0;
     text-align: end;
   }
 
-  h2::before {
+  h2::after {
     inset-inline-start: auto;
-    inset-inline-end: 0;
-    transform-origin: right center;
+    inset-inline-end: calc(-1 * (var(--space-5) + var(--stem-w)) / 2);
   }
 }
 
-/* Motion: one page-load rise, staggered; the accent rule draws in after its section */
+/* Motion: the logo stem draws once, sections rise in, each stem grows after */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(var(--space-2)); }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--space-2)); } }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+
+  .mark-stem {
+    stroke-dasharray: 1;
+    animation: draw var(--dur-slow) var(--ease-out) 150ms both;
   }
 
-  @keyframes draw {
-    from { transform: scaleX(0); }
-  }
-
-  body > header,
+  .hero,
   main > section,
   body > footer {
     animation: rise var(--dur-slow) var(--ease-out) both;
@@ -310,17 +379,16 @@ footer {
   main > section:nth-child(3) { --delay: calc(var(--stagger) * 3); }
   body > footer { --delay: calc(var(--stagger) * 4); }
 
-  h2::before {
-    animation: draw var(--dur-slow) var(--ease-out) both;
-    animation-delay: calc(var(--delay, 0ms) + var(--dur-base));
+  h2::after {
+    animation: grow var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--delay, 0ms) + 200ms);
   }
 }
 
-/* Reduced motion: no movement, state changes are instant */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
-  .projects li:hover { transform: none; }
 }
