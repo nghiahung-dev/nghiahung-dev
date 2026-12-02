@@ -165,10 +165,16 @@ a:focus-visible {
   font-size: var(--text-small);
   font-weight: 550;
   text-decoration: none;
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  /* Release snaps back fast; the press itself (below) is a touch slower. */
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-release) var(--ease-out);
 }
 
 .bar-cta:hover { border-color: var(--color-brand); background: var(--color-accent-soft); }
+
+.bar-cta:active {
+  transform: scale(0.97);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
 
 /* Hero */
 .hero { padding-block: var(--space-7) 0; }
