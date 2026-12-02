@@ -109,7 +109,8 @@ a {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in oklch, var(--color-accent) 45%, transparent);
   text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--dur-fast) ease, text-decoration-thickness var(--dur-fast) ease;
+  /* Only the colour fades; thickness snaps (animating it repaints the text every frame). */
+  transition: text-decoration-color var(--dur-fast) ease;
 }
 
 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
