@@ -140,6 +140,8 @@ a:focus-visible {
 }
 
 .mark { width: 32px; height: 32px; flex: none; overflow: visible; }
+.bar .mark { width: 44px; height: 44px; }
+.bar .wordmark { font-size: 1.1875rem; }
 .mark path { fill: none; stroke-width: 5.5; }
 .mark-ink { stroke: currentColor; }
 .mark-stem { stroke: var(--color-brand); }
@@ -313,8 +315,14 @@ footer {
   padding-block: var(--space-5) var(--space-6);
   border-top: 1px solid var(--color-rule);
   color: var(--color-muted);
-  font-size: var(--text-small);
 }
+
+/* Small text goes on the line, not the footer: the column width is in ch,
+   so a smaller footer font would make the footer column narrower and shift it. */
+footer p { font-size: var(--text-small); }
+
+/* Footer logo: same mark as the top bar, a little quieter */
+.footer-brand { margin-top: var(--space-4); }
 
 /* Wider screens: heads hang in the left margin; the stem sits in the gutter,
    joining head (left) to text (right), like the stem in the logo. */
@@ -362,7 +370,7 @@ footer {
   @keyframes grow { from { transform: scaleY(0); } }
   @keyframes draw { from { stroke-dashoffset: 1; } }
 
-  .mark-stem {
+  .bar .mark-stem {
     stroke-dasharray: 1;
     animation: draw var(--dur-slow) var(--ease-out) 150ms both;
   }
