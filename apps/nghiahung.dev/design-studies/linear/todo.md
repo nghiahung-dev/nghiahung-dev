@@ -1,6 +1,6 @@
 # To-do: Linear → nghiahung.dev
 
-Đọc `design.md` trong thư mục này trước. Trạng thái: việc 1, 3, 4 đã duyệt và làm xong (2026-12-28); việc 2 và 5 chưa duyệt
+Đọc `design.md` trong thư mục này trước. Trạng thái: việc 1, 2, 3, 4 đã duyệt và làm xong (2026-12-28); việc 5 chưa duyệt
 
 ## Kết luận
 
@@ -20,7 +20,7 @@
   - Thay đổi: bọc "Frontend engineering:" và "I turn your Claude/AI prototype into a real website:" bằng `<strong>`; `.doing li` từ `--color-ink` → `--color-muted`; thêm `.doing strong` dùng `--color-ink`, `font-weight: 550` (độ đậm đã có ở `.contact a`)
   - Kiểm tra: chỉ đọc phần đậm vẫn hiểu Hùng làm gì; chữ mờ đạt ít nhất 4.5:1 ở cả nền sáng và nền tối
 
-- [ ] **2. Câu dưới lời chào nói một điều rõ ràng**
+- [x] **2. Câu dưới lời chào nói một điều rõ ràng**
   - Phục vụ: nguyên tắc 1
   - Ở đâu: `public/index.html`, `.hero p`
   - Thay đổi: "Frontend Engineer at Employment Hero. I like DX, React, devtools, testing, and running." → "Frontend Engineer at Employment Hero. I also turn Claude/AI prototypes into real websites." (vế sau lấy từ thẻ meta description hiện có)
@@ -53,3 +53,4 @@
 - Ảnh chụp là của Linear, chỉ để tham khảo. Không dùng lại logo, câu chữ, ảnh hay font của họ.
 - Ngoài phạm vi: ở footer, liên kết "X" có khoảng trống lạ hai bên do `min-width: var(--tap)`.
 - Việc 3: thêm `color` vào `.bar-cta:active`, vì `a:active` sẽ làm chữ trên nút trùng màu nền khi nhấn. Token `--color-accent-soft` không còn ai dùng nên đã xoá.
+- Việc 2: Hùng muốn có cả tiếng Anh và tiếng Việt, giọng nhẹ nhàng, nên câu cuối cùng khác câu đề xuất. Mỗi thứ tiếng dài 4 dòng ở 390px, hơn mức 3 dòng đặt ra ban đầu.

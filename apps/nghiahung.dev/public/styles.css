@@ -195,6 +195,14 @@ h1 {
   line-height: 1.5;
 }
 
+/* The same intro in Vietnamese, a step smaller so the two read as one message */
+.hero p[lang="vi"] {
+  margin-top: var(--space-3);
+  max-width: 46ch;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
 /* Sections */
 main > section { margin-top: var(--space-7); }
 main > section + section { margin-top: var(--space-6); }
