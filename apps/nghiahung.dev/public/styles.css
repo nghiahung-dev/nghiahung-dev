@@ -153,6 +153,30 @@ a:focus-visible {
 
 .wordmark .dot { color: var(--color-brand); }
 
+.bar-actions { display: flex; align-items: center; gap: var(--space-2); }
+
+/* Language switch: the flag of the language you would switch to */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+}
+
+.lang img {
+  width: 27px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--color-rule);
+  transition: transform var(--dur-release) var(--ease-out);
+}
+
+.lang:hover img { box-shadow: 0 0 0 2px var(--color-muted); }
+.lang:active img { transform: scale(0.94); }
+
 .bar-cta {
   display: inline-flex;
   align-items: center;
@@ -165,6 +189,7 @@ a:focus-visible {
   font-size: var(--text-small);
   font-weight: 550;
   text-decoration: none;
+  white-space: nowrap;
   /* Release snaps back fast; the press itself (below) is a touch slower. */
   transition: background-color var(--dur-fast) ease, transform var(--dur-release) var(--ease-out);
 }
@@ -175,6 +200,21 @@ a:focus-visible {
   color: var(--color-paper); /* a:active would turn the label ink on ink */
   transform: scale(0.97);
   transition: background-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
+}
+
+/* Phones: tighten the bar so logo, flag and pill share one line */
+@media (max-width: 27rem) {
+  .bar { gap: var(--space-2); }
+  .bar .brand { gap: var(--space-2); }
+  .bar .mark { width: 32px; height: 32px; }
+  .bar .wordmark { font-size: 1.0625rem; }
+  .bar-actions { gap: 0; }
+  .bar-cta { padding-inline: 12px; }
+}
+
+/* Smallest phones: the mark alone stands for the name; the footer still spells it out */
+@media (max-width: 23.4rem) {
+  .bar .wordmark { display: none; }
 }
 
 /* Hero */
@@ -195,13 +235,8 @@ h1 {
   line-height: 1.5;
 }
 
-/* The same intro in Vietnamese, a step smaller so the two read as one message */
-.hero p[lang="vi"] {
-  margin-top: var(--space-3);
-  max-width: 46ch;
-  font-size: var(--text-body);
-  line-height: 1.6;
-}
+/* Vietnamese stacks marks above and below letters, so wrapped lines need more room */
+h1:lang(vi) { line-height: 1.15; }
 
 /* Sections */
 main > section { margin-top: var(--space-7); }
