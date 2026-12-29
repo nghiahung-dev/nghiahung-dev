@@ -28,8 +28,9 @@ The site deploys through **Workers Builds**: Cloudflare is linked to the GitHub 
 
 - **Product:** Workers with static assets (not Pages). Dashboard root directory is `apps/nghiahung.dev`.
 - **Layout:** `apps/nghiahung.dev/wrangler.jsonc` plus `apps/nghiahung.dev/public/`. `assets.directory` uploads *every* file in that folder publicly, so `public/` holds only what visitors may see and the config stays outside it. The name `public` is convention, not a Cloudflare rule.
+- **Pages are generated:** `python3 src/build.py` (run in `apps/nghiahung.dev`) writes `public/index.html` (English, the default) and `public/vi/index.html` from one template. Edit the words and markup in `src/build.py`, never in those two files, then commit `src` and `public` together; the deploy does not run the build. `public/styles.css` and `public/script.js` are edited by hand.
+- **No layout shift:** nothing on the page may move when text, theme, language or fonts change. Reserve the space first.
 - **DNS:** `nghiahung.dev` already uses Cloudflare nameservers. Attach the Worker as a **Custom Domain** so Cloudflare creates the record; nothing is hand-made in DNS.
-- **Looks come later:** plain text in `index.html` is fine until the fundamentals are learned.
 - **Tests:** unit tests only. End-to-end tests cost more time than they teach here, so cover behaviour with unit tests.
 
 ## Milestones
