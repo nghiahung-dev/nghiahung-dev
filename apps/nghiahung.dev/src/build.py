@@ -1,7 +1,13 @@
 """Writes every page in ../public from one template, so the languages never drift.
 Run: python3 src/build.py   (then commit src and public together; the deploy does not run this)
+Add --images to redraw the link preview pictures too (needs Google Chrome); do it when the name, headline or goat changes.
 To add a language, write its dict below and add it to LANGS; the menu and links follow."""
+import hashlib
 import json
+import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -12,8 +18,9 @@ ico = lambda d, cls="": f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="tr
 
 EN = dict(
     lang="en", url="/", name="English", offer="View in English",
-    title="Hung · I solve business problems with software",
-    desc="Hung solves business problems with software. Founder of ByteCode, BytePay and MH EDU VĂN.",
+    title="Nghia Hung · I solve business problems with software",
+    desc="Nghia Hung builds software that fixes what slows a business down, from matching payments to copying data by hand. Founder of ByteCode, BytePay and MH EDU VĂN.",
+    locale="en_US", share_alt="A goat in sunglasses riding a scooter, next to the words: I solve business problems with software",
     home="hung.dev, home", hello="Hi, I'm Hung",
     h1='I solve business problems <em>with&nbsp;software</em>',
     lead="Tell me what's slowing you down and I'll build the fix. The three products below are mine, and all of them are live.",
@@ -38,8 +45,9 @@ EN = dict(
 )
 VI = dict(
     lang="vi", url="/vi/", name="Tiếng Việt", offer="Xem tiếng Việt",
-    title="Hùng · Giải quyết vấn đề của doanh nghiệp bằng phần mềm",
-    desc="Hùng giải quyết vấn đề của doanh nghiệp bằng phần mềm. Sáng lập ByteCode, BytePay và MH EDU VĂN.",
+    title="Nghĩa Hùng · Giải quyết vấn đề của doanh nghiệp bằng phần mềm",
+    desc="Nghĩa Hùng làm phần mềm gỡ những chỗ đang vướng của doanh nghiệp, từ đối soát thanh toán đến nhập liệu tay. Sáng lập ByteCode, BytePay và MH EDU VĂN.",
+    locale="vi_VN", share_alt="Chú dê đeo kính râm đi xe ga, bên cạnh dòng chữ: Mình giải quyết vấn đề của doanh nghiệp bằng phần mềm",
     home="hung.dev, trang chủ", hello="Chào bạn, mình là Hùng",
     h1='Mình giải&nbsp;quyết vấn&nbsp;đề của doanh&nbsp;nghiệp <em>bằng phần&nbsp;mềm</em>',
     lead="Bạn kể chuyện đang vướng, mình làm phần mềm để gỡ. Ba sản phẩm bên dưới là do mình sáng lập và đang chạy thật.",
@@ -147,6 +155,60 @@ def says(t, part):
     return "".join(f'<p{" class=show" if n == 0 else ""}>{line[part]}</p>' for n, line in enumerate(t["talk"]))
 
 
+def share_file(t):
+    return PUBLIC / f'share-{t["lang"]}.png'
+
+
+def draw_share(t):
+    """The picture chat apps show beside a link, in the site's own fonts, colours and goat. Chrome takes the screenshot."""
+    css = (PUBLIC / "styles.css").read_text().replace("url(/fonts/", f"url({PUBLIC.as_uri()}/fonts/").replace("font-display: optional", "font-display: block")
+    html = f'''<!DOCTYPE html><html lang="{t["lang"]}" data-theme="light"><meta charset="UTF-8"><style>{css}
+      body {{ position: relative; width: 1200px; height: 630px; overflow: hidden;
+        /* The site's sky, turned up: a pale picture disappears inside a white chat window */
+        background: radial-gradient(760px 560px at 100% 0, #ffb3cf, transparent), radial-gradient(700px 460px at 38% 0, #ffe9a8, transparent), radial-gradient(760px 620px at 0 100%, #cfc6ff, transparent), radial-gradient(700px 460px at 100% 100%, #b5ece6, transparent), #fff4f6; }}
+      .words {{ position: absolute; left: 72px; top: 0; width: 640px; height: 630px; display: flex; flex-direction: column; justify-content: center; }}
+      .brand {{ font-size: 36px; }}
+      h1 {{ margin: 20px 0 32px; font-size: {76 if t["lang"] == "en" else 66}px; }}
+      .made {{ display: flex; gap: 12px; font: 600 24px var(--body); }}
+      .made span {{ background: #fff; padding: 8px 18px; border-radius: 99px; white-space: nowrap; }}
+      .rider {{ position: absolute; right: 40px; top: 92px; width: 470px; }}
+    </style><body>
+      <div class="words"><div class="brand">nghia<i>h</i><i>u</i><i>n</i><i>g</i>.dev</div><h1>{t["h1"]}</h1>
+        <div class="made"><span style="color:var(--orange-ink)">BytePay</span><span style="color:var(--teal-ink)">ByteCode</span><span style="color:var(--coral-ink)">MH EDU VĂN</span></div></div>
+      <div class="rider">{part("goat.svg")}</div></body></html>'''
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        source = Path(tmp) / "share.html"
+        source.write_text(html)
+        subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--hide-scrollbars", "--allow-file-access-from-files",
+                        "--force-device-scale-factor=1", f"--user-data-dir={tmp}/chrome", "--window-size=1200,630", f"--screenshot={share_file(t)}", source.as_uri()],
+                       check=True, capture_output=True, timeout=60)
+
+
+def share_tags(t):
+    # Chat apps keep a preview by its address, so the address carries a fingerprint of the picture and changes with it
+    image = f'{SITE}/{share_file(t).name}?v={hashlib.sha256(share_file(t).read_bytes()).hexdigest()[:8]}'
+    tags = [("og:type", "website"), ("og:site_name", "nghiahung.dev"), ("og:url", SITE + t["url"]), ("og:title", t["title"]), ("og:description", t["desc"]),
+            ("og:image", image), ("og:image:type", "image/png"), ("og:image:width", 1200), ("og:image:height", 630), ("og:image:alt", t["share_alt"]),
+            ("og:locale", t["locale"])] + [("og:locale:alternate", o["locale"]) for o in LANGS if o is not t]
+    return "\n".join(f'<meta property="{k}" content="{v}">' for k, v in tags) + '\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:creator" content="@nghiahung_dev">'
+
+
+def who(t):
+    """Tells search engines whose site this is, and that the social profiles belong to the same person."""
+    me = {"@type": "Person", "@id": f"{SITE}/#hung", "name": "Nghĩa Hùng", "alternateName": ["Nghia Hung", "nghiahung.dev"], "url": f"{SITE}/",
+          "description": t["desc"], "sameAs": re.findall(r'href="(https://[^"]+)"', part("social.html"))}
+    site = {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Nghĩa Hùng", "alternateName": "nghiahung.dev", "url": f"{SITE}/",
+            "inLanguage": [o["lang"] for o in LANGS], "publisher": {"@id": me["@id"]}}
+    profile = {"@type": "ProfilePage", "url": SITE + t["url"], "name": t["title"], "inLanguage": t["lang"], "isPartOf": {"@id": site["@id"]}, "mainEntity": {"@id": me["@id"]}}
+    return json.dumps({"@context": "https://schema.org", "@graph": [profile, site, me]}, ensure_ascii=False)
+
+
+def sitemap():
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{url}"/>' for code, url in [(o["lang"], o["url"]) for o in LANGS] + [("x-default", "/")])
+    urls = "\n".join(f'  <url><loc>{SITE}{o["url"]}</loc>{links}</url>' for o in LANGS)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n'
+
+
 def page(t):
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
@@ -159,6 +221,8 @@ def page(t):
 <meta name="theme-color" content="#ffffff">
 {chr(10).join(f'<link rel="alternate" hreflang="{o["lang"]}" href="{SITE}{o["url"]}">' for o in LANGS)}
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
+{share_tags(t)}
+<script type="application/ld+json">{who(t)}</script>
 <link rel="icon" href="/favicon-48.png" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -270,6 +334,10 @@ try {{
 
 
 for t in LANGS:
+    if "--images" in sys.argv:
+        draw_share(t)
     folder = PUBLIC / t["url"].strip("/")
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(page(t))
+(PUBLIC / "sitemap.xml").write_text(sitemap())
+(PUBLIC / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
